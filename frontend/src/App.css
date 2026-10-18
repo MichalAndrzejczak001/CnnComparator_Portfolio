@@ -1524,7 +1524,11 @@ input[type='file'] {
   margin-bottom: var(--space-5);
 }
 
+/* content-box: the charts draw into a fixed width/height with no viewBox, so under the global
+   border-box rule this padding and border would eat into the drawing area and clip whatever
+   sits at the right/bottom edge (the max-x scatter point, the x-axis labels). */
 .compare-charts svg {
+  box-sizing: content-box;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
