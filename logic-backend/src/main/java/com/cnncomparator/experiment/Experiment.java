@@ -65,6 +65,7 @@ public class Experiment {
 
     private String modelId;
 
+    // Always UTC (see ExperimentService.createExperiment); converted to an Instant in the DTOs.
     private LocalDateTime createdAt;
 
     @Convert(converter = SampleGradCamListConverter.class)

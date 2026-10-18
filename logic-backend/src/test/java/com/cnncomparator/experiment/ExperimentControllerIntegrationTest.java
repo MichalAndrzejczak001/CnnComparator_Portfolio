@@ -28,6 +28,7 @@ import java.nio.charset.StandardCharsets;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.endsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -145,6 +146,8 @@ class ExperimentControllerIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.model_id").value("abc-123"))
                 .andExpect(jsonPath("$.test_accuracy").value(0.91))
+                // UTC offset must be explicit, or the browser reads the timestamp as local time
+                .andExpect(jsonPath("$.created_at").value(endsWith("Z")))
                 .andExpect(content().string(matchesJsonSchemaInClasspath("schemas/experiment-response.schema.json")))
                 .andReturn();
 
@@ -155,6 +158,7 @@ class ExperimentControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(1))
                 .andExpect(jsonPath("$.total_elements").value(1))
+                .andExpect(jsonPath("$.content[0].created_at").value(endsWith("Z")))
                 .andExpect(content().string(matchesJsonSchemaInClasspath("schemas/experiment-summary-list.schema.json")));
 
         mockMvc.perform(get("/experiments/" + id)

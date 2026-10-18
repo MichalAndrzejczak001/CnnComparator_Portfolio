@@ -29,6 +29,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -73,7 +74,7 @@ public class ExperimentService {
                 .confusionMatrix(result.confusionMatrix())
                 .note(request.note())
                 .modelId(result.modelId())
-                .createdAt(LocalDateTime.now())
+                .createdAt(LocalDateTime.now(ZoneOffset.UTC))
                 .sampleGradcams(result.sampleGradcams())
                 .paramCount(result.paramCount())
                 .modelSizeBytes(result.modelSizeBytes())
@@ -212,7 +213,7 @@ public class ExperimentService {
                 e.getTrainLossPerEpoch(), e.getValLossPerEpoch(), e.getTrainAccuracyPerEpoch(), e.getValAccuracyPerEpoch(),
                 e.getTestLoss(), e.getTestAccuracy(),
                 e.getTrainingTimeSeconds(), e.getConfusionMatrix(), e.getNote(), e.getModelId(),
-                e.getCreatedAt(), e.getSampleGradcams(),
+                e.getCreatedAt() != null ? e.getCreatedAt().toInstant(ZoneOffset.UTC) : null, e.getSampleGradcams(),
                 e.getParamCount() != null ? e.getParamCount() : 0L,
                 e.getModelSizeBytes() != null ? e.getModelSizeBytes() : 0L,
                 e.getInferenceLatencyMs() != null ? e.getInferenceLatencyMs() : 0.0,

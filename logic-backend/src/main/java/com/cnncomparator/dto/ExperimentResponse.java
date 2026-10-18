@@ -2,7 +2,7 @@ package com.cnncomparator.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 public record ExperimentResponse(
@@ -46,8 +46,9 @@ public record ExperimentResponse(
         @JsonProperty("model_id")
         String modelId,
 
+        // Instant so it serializes with a "Z" offset (see ExperimentSummaryResponse)
         @JsonProperty("created_at")
-        LocalDateTime createdAt,
+        Instant createdAt,
 
         @JsonProperty("sample_gradcams")
         List<SampleGradCam> sampleGradcams,
